@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeepItRunning — Email verified</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 48px 20px; line-height: 1.6; color: #1a1a1a; text-align: center; }
+  h1 { font-size: 26px; }
+  .meta { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1 id="title">Verifying your email…</h1>
+<p id="body">One moment.</p>
+<p class="meta">You can close this page and return to KeepItRunning.</p>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var userId = params.get('userId');
+  var secret = params.get('secret');
+  function show(title, body) {
+    document.getElementById('title').textContent = title;
+    document.getElementById('body').textContent = body;
+  }
+  if (!userId || !secret) {
+    show('This link is incomplete', 'Request a new verification email from Settings in the app.');
+  } else {
+    fetch('https://nyc.cloud.appwrite.io/v1/account/verification', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Appwrite-Project': '6b1182b50029b66a69b8'
+      },
+      body: JSON.stringify({ userId: userId, secret: secret })
+    }).then(function (res) {
+      if (res.ok) {
+        show('Email verified', 'Your email address is confirmed.');
+      } else {
+        show('This link did not work', 'It may have expired. Request a new verification email from Settings in the app.');
+      }
+    }).catch(function () {
+      show('Could not verify', 'Check your connection and tap the link in the email again.');
+    });
+  }
+</script>
+</body>
+</html>
