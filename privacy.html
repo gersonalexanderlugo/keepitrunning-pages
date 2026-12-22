@@ -14,39 +14,46 @@
 </head>
 <body>
 <h1>KeepItRunning Privacy Policy</h1>
-<p class="meta">Effective date: December 15, 2026 · Developer: Gerson Lugo</p>
+<p class="meta">Effective date: December 21, 2026 · Developer: Gerson Lugo</p>
 
 <p>KeepItRunning is a car care tracker. This policy explains what the app collects, why, and the choices you have. The short version: the app collects only what it needs to track your cars, it does not sell your data, and you can delete your account and its data from inside the app at any time.</p>
 
 <h2>What we collect</h2>
 <ul>
-  <li><strong>Account information (only if you create an account):</strong> your email address, the name you enter, and your password. Passwords are handled by our account provider (Appwrite) and stored in hashed form; the app never sees or stores your password in readable form.</li>
-  <li><strong>Car care data you enter:</strong> vehicles (year, make, model, plate, color, mileage), service records, reminders, and related notes.</li>
-  <li><strong>Receipts and scan files you choose to process:</strong> when you photograph a service receipt or upload a receipt PDF or an OBD scan file, that file is sent to OCR.space, a third-party text-recognition service, so the app can read the text and fill in the details for you. Nothing is uploaded unless you start a scan or upload. The extracted text comes back to the app for you to review before anything is saved. OCR.space's own handling of uploaded files is described in <a href="https://ocr.space/privacypolicy">their privacy policy</a>.</li>
+  <li><strong>Account information (only if you create an account):</strong> your email address or phone number, the name you enter, and your password. You can create an account with an email address and password, or with a phone number and password. Passwords are handled by our account provider (Appwrite) and stored in hashed form; the app never sees or stores your password in readable form. For phone-number accounts, our account provider stores an internal sign-in identifier derived from your number so phone + password sign-in can work; that identifier is not an email address you can receive mail at, and we never send mail to it.</li>
+  <li><strong>Optional account details (only if you add them):</strong> a phone number, if you choose to add one in Settings → Account. We text a 6-digit verification code to that number to confirm it is yours; the number is stored with your account and is used only for account sign-in, verification, and security. A username (@username), if you choose one, is stored with your account so the app can check that the name is not already taken; other signed-in users can check whether a username exists, but they cannot see your email, phone number, or car data through it.</li>
+  <li><strong>Sign-in session information:</strong> when you sign in, our account provider records basic session details (such as device and operating-system names) as part of keeping you signed in securely.</li>
+  <li><strong>Car care data you enter:</strong> vehicles (year, make, model, plate, color, mileage), service records, reminders, weekly check-ins (date, mileage, warning-light/noise/tire/leak answers, and any note you add), and related notes.</li>
+  <li><strong>Feedback you choose to send:</strong> if you write a message in Settings → Data → Feedback and tap Send, we receive your message together with the app version, your device system, and — if you are signed in — your username and account ID. Feedback is stored with our backend provider (Appwrite) so we can read it. Nothing is sent unless you tap Send.</li>
+  <li><strong>Receipts and scan files you choose to process:</strong> when you photograph a service receipt or upload a receipt PDF or an OBD PDF file, that file is sent to OCR.space, a third-party text-recognition service, so the app can read the text and fill in the details for you. The app asks for your OK the first time before anything is sent, and nothing is uploaded unless you start a scan or upload. OBD files in .csv or .txt format are read on your phone and are never sent anywhere. The extracted text comes back to the app for you to review before anything is saved. OCR.space's own handling of uploaded files is described in <a href="https://ocr.space/privacypolicy">their privacy policy</a>.</li>
 </ul>
 
 <h2>What stays on your device</h2>
 <ul>
-  <li><strong>Guest mode:</strong> if you use the app without an account, your data is stored only on your device and is not sent to us.</li>
+  <li><strong>Guest mode:</strong> if you use the app without an account, your car data is stored only on your device and is not sent to us. The one exception is feedback: if you choose to send a feedback message as a guest, that message, the app version, and your device system are sent to us as described above.</li>
   <li><strong>Profile photo:</strong> your avatar photo stays on your device. It is never uploaded.</li>
-  <li><strong>Weekly check-ins and app settings</strong> (theme, reminder preferences) stay on your device.</li>
+  <li><strong>Display name:</strong> the optional display name you set in Settings → Account stays on your device and is not synced to your account.</li>
+  <li><strong>App settings</strong> (theme, reminder preferences) stay on your device. Weekly check-ins stay on your device in guest mode; if you have an account, they sync with your other car data so your streak survives a new phone or reinstall.</li>
   <li><strong>Notifications</strong> are scheduled locally on your device. The app does not use a push-notification server.</li>
   <li><strong>The OBD trouble-code database</strong> ships inside the app, so looking up a code does not send anything anywhere.</li>
 </ul>
 
 <h2>Where synced data lives</h2>
-<p>If you create an account, your vehicles, reminders, and service history sync to Appwrite, our backend provider, in its New York (NYC) region, so your data is available when you sign in. Data is transmitted over encrypted connections (HTTPS).</p>
+<p>If you create an account, your vehicles, reminders, service history, and weekly check-ins sync to Appwrite, our backend provider, in its New York (NYC) region, so your data is available when you sign in. Feedback messages you send are stored with Appwrite in the same region. Data is transmitted over encrypted connections (HTTPS).</p>
+
+<h2>Parts links</h2>
+<p>On a trouble-code page, some reported fixes show a "Get parts" link. Tapping it opens an A-Premium search in your browser using your car's year, make, and model and the part being searched for — that search text is sent to A-Premium so it can show parts that fit. Nothing is sent unless you tap a parts link, and the app never sends your name, email, phone number, odometer readings, or service history to A-Premium.</p>
 
 <h2>What we do not do</h2>
 <ul>
   <li>We do not sell your personal information.</li>
-  <li>We do not use your data for advertising.</li>
+  <li>We do not use your data for ad targeting. The only advertising-related feature is the parts links described above, which work the same for everyone.</li>
   <li>The app contains no third-party analytics or tracking SDKs.</li>
   <li>We do not collect your location.</li>
 </ul>
 
 <h2>Deleting your account and data</h2>
-<p>You can delete your account at any time inside the app: <strong>Settings → Data → Delete account</strong>. We email you a 6-digit confirmation code; after you confirm, your account record and its synced data (vehicles, reminders, service history) are deleted from our servers, and the data on your device is erased. If you use the app as a guest, <strong>Settings → Data → Erase data on this device</strong> removes everything stored locally. Deletion is permanent and cannot be undone.</p>
+<p>You can delete your account at any time inside the app: <strong>Settings → Data → Delete account</strong>. To confirm it is you, we email or text you a 6-digit confirmation code (phone-number accounts confirm by text, or by re-entering their password when no code can be sent); after you confirm, your account record and its synced data (vehicles, reminders, service history, weekly check-ins) are deleted from our servers, your username is released so it no longer belongs to you, and the data on your device is erased. Feedback messages you previously sent are kept so we can act on them; email us at the address below if you want those deleted too. If you use the app as a guest, <strong>Settings → Data → Erase data on this device</strong> removes everything stored locally. Deletion is permanent and cannot be undone.</p>
 <p>You can also request deletion by emailing us at the address below, and we will delete your account and its synced data.</p>
 
 <h2>Children</h2>
@@ -54,6 +61,9 @@
 
 <h2>Changes to this policy</h2>
 <p>If this policy changes, the updated version will be posted at this address with a new effective date. Material changes will also be noted in the app.</p>
+
+<h2>Feedback</h2>
+<p>Feedback is written inside the app: <strong>Settings → Data → Feedback</strong>. When you tap Send, your message goes to us through our backend provider (Appwrite) — no mail app is involved. Along with your message we receive the app version and your device system, and, if you are signed in, your username and account ID so we can tell which account it came from. Nothing is sent unless you tap Send. We use feedback only to fix problems and improve the app, and we do not sell it or use it for advertising.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy or your data: <a href="mailto:gersonalexanderlugo@gmail.com">gersonalexanderlugo@gmail.com</a></p>
